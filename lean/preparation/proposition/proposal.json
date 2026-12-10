@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $s\\colon\\mathbb{Z}\\to\\mathbb{C}$ be the unit Somos-8 sequence, with $s_0=\\cdots=s_7=1$ and recurrence",
+      "id": "unit-seed",
+      "lean_fragment": "def beluhovIsUnitSomos8 (s : ℤ → ℂ) : Prop :=\n  (∀ i : ℤ, 0 ≤ i → i < 8 → s i = 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$s_is_{i+8}=s_{i+1}s_{i+7}+s_{i+2}s_{i+6}+s_{i+3}s_{i+5}+s_{i+4}^2\\qquad(i\\in\\mathbb{Z}).$$",
+      "id": "order-eight-recurrence",
+      "lean_fragment": "  (∀ i : ℤ, s i * s (i + 8) =\n    s (i + 1) * s (i + 7) + s (i + 2) * s (i + 6) +\n    s (i + 3) * s (i + 5) + s (i + 4) ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All four recurrence coefficients are $1$. The recurrence is run in both directions from the eight given initial values and yields positive real terms, viewed in $\\mathbb{C}$. The initial values and recurrence uniquely determine the sequence with all terms nonzero. Determinants are taken over $\\mathbb{C}$.",
+      "id": "nonzero-orbit",
+      "lean_fragment": "  (∀ i : ℤ, s i ≠ 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is the diamond rank of the matrix $M_{ij}=s_i s_j$ infinite? The two parities of diamond submatrices are represented by the ordinary submatrices of\n$$D_\\epsilon(i,j)=s_{i-j}s_{i+j+\\epsilon}\\qquad(i,j\\in\\mathbb{Z},\\ \\epsilon\\in\\{0,1\\}).$$",
+      "id": "diamond-parities",
+      "lean_fragment": "noncomputable def beluhovSomos8DiamondMatrix {k : ℕ}\n    (s : ℤ → ℂ) (ε : Fin 2) (rows cols : Fin k ↪ ℤ) :\n    Matrix (Fin k) (Fin k) ℂ :=\n  Matrix.of fun i j =>\n    s (rows i - cols j) * s (rows i + cols j + ((ε : ℕ) : ℤ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, for every integer $k\\ge 1$, is there some $\\epsilon\\in\\{0,1\\}$ and a choice of $k$ distinct row indices and $k$ distinct column indices of $D_\\epsilon$ such that the corresponding $k\\times k$ determinant is nonzero?",
+      "id": "infinite-diamond-rank",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ s : ℤ → ℂ, beluhovIsUnitSomos8 s →\n    ∀ r : ℕ, ∃ (ε : Fin 2) (rows cols : Fin (r + 1) ↪ ℤ),\n      (beluhovSomos8DiamondMatrix s ε rows cols).det ≠ 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c913a86649fd40c1839f843dd212c2f31d9efa67",
+  "reading": {
+    "en": {
+      "contribution": "The target describes the unique two-sided nonzero orbit and asks for a nonzero diamond minor at each positive size through the two parity matrices.",
+      "credit": "Nikolai Beluhov asks the unit-sequence part of the first question in Section 10, page 23, of arXiv:2602.24239v2. The preceding paragraph credits his finite-field computation with a rank lower bound greater than 2500.",
+      "motivation": "Beluhov proves finite-rank phenomena in lower Somos orders. The order-eight unit sequence tests how far they extend when the coefficients and seed are all one.",
+      "statement": "Let $s\\colon\\mathbb{Z}\\to\\mathbb{C}$ be the unit Somos-8 sequence, with $s_0=\\cdots=s_7=1$ and recurrence\n$$s_is_{i+8}=s_{i+1}s_{i+7}+s_{i+2}s_{i+6}+s_{i+3}s_{i+5}+s_{i+4}^2\\qquad(i\\in\\mathbb{Z}).$$\nIs the diamond rank of the matrix $M_{ij}=s_i s_j$ infinite? The two parities of diamond submatrices are represented by the ordinary submatrices of\n$$D_\\epsilon(i,j)=s_{i-j}s_{i+j+\\epsilon}\\qquad(i,j\\in\\mathbb{Z},\\ \\epsilon\\in\\{0,1\\}).$$\nEquivalently, for every integer $k\\ge 1$, is there some $\\epsilon\\in\\{0,1\\}$ and a choice of $k$ distinct row indices and $k$ distinct column indices of $D_\\epsilon$ such that the corresponding $k\\times k$ determinant is nonzero?",
+      "title": "Is the diamond rank of the unit Somos-8 sequence infinite?"
+    },
+    "zh": {
+      "contribution": "Lean 用八个初值、全体整数处的递推及各项非零来刻画唯一的双向序列，并询问每个正整数阶是否存在非零菱形子式。",
+      "credit": "提问归于 Nikolai Beluhov，见 arXiv:2602.24239v2 第 10 节第 23 页第二段第一问的单位序列部分。前一段记录了作者经有限域计算所得的秩下界大于 2500。",
+      "motivation": "Beluhov 讨论了低阶 Somos 序列的有限秩性质。本题固定四个递推系数和八个初值均为一，考察该性质到了八阶是否仍成立。",
+      "statement": "设 $s\\colon\\mathbb{Z}\\to\\mathbb{C}$ 为 8 阶单位 Somos 序列，其初值为 $s_0=\\cdots=s_7=1$，满足递推式\n$$s_is_{i+8}=s_{i+1}s_{i+7}+s_{i+2}s_{i+6}+s_{i+3}s_{i+5}+s_{i+4}^2\\qquad(i\\in\\mathbb{Z}).$$\n矩阵 $M_{ij}=s_i s_j$ 的菱形秩是否无穷？两种奇偶情形下的菱形子矩阵分别对应下列矩阵的普通子矩阵。\n$$D_\\epsilon(i,j)=s_{i-j}s_{i+j+\\epsilon}\\qquad(i,j\\in\\mathbb{Z},\\ \\epsilon\\in\\{0,1\\}).$$\n等价地问，对每个整数 $k\\ge 1$，是否存在 $\\epsilon\\in\\{0,1\\}$，使得从 $D_\\epsilon$ 中选取的某 $k$ 个互异行指标和 $k$ 个互异列指标所确定的 $k\\times k$ 行列式非零？",
+      "title": "8 阶单位 Somos 序列的菱形秩是否无穷？"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-061519-F5DE-beluhov-2026-order-eight-unit-rank-infinite",
+  "review_scope": {
+    "boundary_cases": "Both directions cross the seed window at indices −1 and 0 of the recurrence. The target includes size one and every larger size, with arbitrary signed offsets of either common parity.",
+    "correspondence": {
+      "conclusion": "Every positive size admits one parity and independently chosen distinct integer rows and columns whose complex determinant is nonzero.",
+      "correspondence": "Positive bidirectional recursion gives existence and uniqueness identifies the orbit under the Lean hypothesis. Then r + 1 ranges over all positive sizes, and the two offset parities encode all diamonds.",
+      "definitions": "Section 2 fixes the unit coefficients and seed. Sections 1 and 2 identify the diamond minors of s × s with ordinary minors of the two parity matrices.",
+      "hypotheses": "The seed has eight entries equal to one and the four unit coefficients are built into the recurrence at every integer. The Lean predicate includes nonvanishing at every index.",
+      "reviewer": "site-review-8Y82NXXyVnqcElKeutdFzVW6KrHG3r6gqmB-vrlRqLg",
+      "scope": "The statement concerns one concrete unit orbit. The same paragraph separately asks about the master orbit, order-nine half-diamond rank, and higher orders.",
+      "source_statement": "Section 10, page 23, second paragraph, first question asks about both order-eight unit and master Somos sequences. This registered target is the unit-sequence part."
+    },
+    "dependencies": "The source correspondence uses equation (S), the unit seed, the offset-intersection formula and the definition of diamond rank. Target.lean uses Mathlib complex numbers and matrix determinants.",
+    "domains": "The sequence and the row and column indices range over ℤ, the determinant is over ℂ, and the two parities are represented by Fin 2.",
+    "nonvacuity": "Positive numerators and positive divisors construct the orbit in both directions. The size-one minor at parity zero and row and column zero has value one.",
+    "preparer": "site-publication-c913a86649fd40c1839f843dd212c2f31d9efa67",
+    "reviewer": "site-review-8Y82NXXyVnqcElKeutdFzVW6KrHG3r6gqmB-vrlRqLg",
+    "source_sha256": "d145f277cba9054fd7b20d56216fdb50ca5eb8681641db5aceace857f9ac6583",
+    "target_digest": "75faebdb69996a0af4749125680fab45d2c5a07b6e41b276f5808525fef73287"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Nikolai Beluhov"
+    ],
+    "locator": "arXiv:2602.24239v2, §10, printed and PDF p. 23, second paragraph, first question, the unit-sequence part.",
+    "path": "README.md",
+    "prior_credit": "In §10, p. 23, Beluhov reports direct computation over finite fields showing that the diamond rank of the unit Somos-8 sequence exceeds $2500$. He asks whether the rank is infinite in the next paragraph.",
+    "revision": "c913a86649fd40c1839f843dd212c2f31d9efa67",
+    "sha256": "d145f277cba9054fd7b20d56216fdb50ca5eb8681641db5aceace857f9ac6583"
+  },
+  "source_digest": "d145f277cba9054fd7b20d56216fdb50ca5eb8681641db5aceace857f9ac6583",
+  "sources": {
+    "README.md": {
+      "sha256": "d145f277cba9054fd7b20d56216fdb50ca5eb8681641db5aceace857f9ac6583"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Complex.Basic\nimport Mathlib.LinearAlgebra.Matrix.Determinant.Basic\n\ndef beluhovIsUnitSomos8 (s : ℤ → ℂ) : Prop :=\n  (∀ i : ℤ, 0 ≤ i → i < 8 → s i = 1) ∧\n  (∀ i : ℤ, s i ≠ 0) ∧\n  (∀ i : ℤ, s i * s (i + 8) =\n    s (i + 1) * s (i + 7) + s (i + 2) * s (i + 6) +\n    s (i + 3) * s (i + 5) + s (i + 4) ^ 2)\n\nnoncomputable def beluhovSomos8DiamondMatrix {k : ℕ}\n    (s : ℤ → ℂ) (ε : Fin 2) (rows cols : Fin k ↪ ℤ) :\n    Matrix (Fin k) (Fin k) ℂ :=\n  Matrix.of fun i j =>\n    s (rows i - cols j) * s (rows i + cols j + ((ε : ℕ) : ℤ))\n\ndef wishpool_target_prop : Prop :=\n  ∀ s : ℤ → ℂ, beluhovIsUnitSomos8 s →\n    ∀ r : ℕ, ∃ (ε : Fin 2) (rows cols : Fin (r + 1) ↪ ℤ),\n      (beluhovSomos8DiamondMatrix s ε rows cols).det ≠ 0\n",
+    "state": "preparing",
+    "target_digest": "75faebdb69996a0af4749125680fab45d2c5a07b6e41b276f5808525fef73287"
+  },
+  "target_id": "proposition"
+}
