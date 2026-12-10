@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-061519-F5DE-beluhov-2026-order-eight-unit-rank-infinite",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $s\\colon\\mathbb{Z}\\to\\mathbb{C}$ be the unit Somos-8 sequence, with $s_0=\\cdots=s_7=1$ and recurrence\n$$s_is_{i+8}=s_{i+1}s_{i+7}+s_{i+2}s_{i+6}+s_{i+3}s_{i+5}+s_{i+4}^2\\qquad(i\\in\\mathbb{Z}).$$\nIs the diamond rank of the matrix $M_{ij}=s_i s_j$ infinite? The two parities of diamond submatrices are represented by the ordinary submatrices of\n$$D_\\epsilon(i,j)=s_{i-j}s_{i+j+\\epsilon}\\qquad(i,j\\in\\mathbb{Z},\\ \\epsilon\\in\\{0,1\\}).$$\nEquivalently, for every integer $k\\ge 1$, is there some $\\epsilon\\in\\{0,1\\}$ and a choice of $k$ distinct row indices and $k$ distinct column indices of $D_\\epsilon$ such that the corresponding $k\\times k$ determinant is nonzero?",
+          "title": "Is the diamond rank of the unit Somos-8 sequence infinite?",
+          "value": "The question asks whether the finite diamond-rank phenomenon for lower-order Somos sequences breaks down at order eight even with every recurrence coefficient and initial value equal to one."
+        },
+        "zh": {
+          "statement": "设 $s\\colon\\mathbb{Z}\\to\\mathbb{C}$ 为 8 阶单位 Somos 序列，其初值为 $s_0=\\cdots=s_7=1$，满足递推式\n$$s_is_{i+8}=s_{i+1}s_{i+7}+s_{i+2}s_{i+6}+s_{i+3}s_{i+5}+s_{i+4}^2\\qquad(i\\in\\mathbb{Z}).$$\n矩阵 $M_{ij}=s_i s_j$ 的菱形秩是否无穷？两种奇偶情形下的菱形子矩阵分别对应下列矩阵的普通子矩阵。\n$$D_\\epsilon(i,j)=s_{i-j}s_{i+j+\\epsilon}\\qquad(i,j\\in\\mathbb{Z},\\ \\epsilon\\in\\{0,1\\}).$$\n等价地问，对每个整数 $k\\ge 1$，是否存在 $\\epsilon\\in\\{0,1\\}$，使得从 $D_\\epsilon$ 中选取的某 $k$ 个互异行指标和 $k$ 个互异列指标所确定的 $k\\times k$ 行列式非零？",
+          "title": "8 阶单位 Somos 序列的菱形秩是否无穷？",
+          "value": "这个问题考察当所有递推系数和初值都取 $1$ 时，低阶 Somos 序列的有限菱形秩性质到了 8 阶是否仍成立。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Nikolai Beluhov"
+        ],
+        "locator": "arXiv:2602.24239v2, §10, printed and PDF p. 23, second paragraph, first question, the unit-sequence part.",
+        "path": "README.md",
+        "prior_credit": "In §10, p. 23, Beluhov reports direct computation over finite fields showing that the diamond rank of the unit Somos-8 sequence exceeds $2500$. He asks whether the rank is infinite in the next paragraph.",
+        "revision": "c913a86649fd40c1839f843dd212c2f31d9efa67",
+        "sha256": "d145f277cba9054fd7b20d56216fdb50ca5eb8681641db5aceace857f9ac6583"
+      },
+      "state": "preparing",
+      "target_digest": "75faebdb69996a0af4749125680fab45d2c5a07b6e41b276f5808525fef73287"
+    }
+  }
 }
