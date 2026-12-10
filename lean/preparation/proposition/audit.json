@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both endpoints 0 and 7 belong to the seed. The recurrence supplies the values at negative indices and at indices starting at 8.",
+      "clause": "unit-seed",
+      "conclusion": "The seed conjunct selects the same initial data as the frozen manuscript and the specialization to order eight of the paper’s unit sequence.",
+      "definitions": "The paper calls the first eight terms the seed for order eight. The inequalities 0 ≤ i and i < 8 select exactly these eight positions in beluhovIsUnitSomos8.",
+      "dependencies": "Section 2, pages 4–5, sets the initial index convention and fixes the seed and the indexing set for the unit sequence.",
+      "hypotheses": "Each of the eight prescribed values is one. The unit coefficients and global nonzero condition are supplied by the other conjuncts of the same predicate.",
+      "nonvacuity": "All eight seed terms are positive, so each endpoint of the initial window is an available nonzero divisor for the first forward or backward step.",
+      "quantifiers": "The sequence ranges over functions from all integers to the complex numbers. The seed equality applies to every integer index in the interval from 0 through 7.",
+      "scope_and_credit": "Beluhov’s unit sequence uses eight concrete ones. The master sequence has formal coefficient and seed indeterminates and is separately named in the first question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The recurrence starts beyond the seed with i = 0 on the forward side and i = −1 on the backward side. The quantified equality also covers every subsequent window.",
+      "clause": "order-eight-recurrence",
+      "conclusion": "The cross-multiplied equality in Lean has the same left side and the same four summands as the displayed recurrence. Division by either nonzero endpoint gives the appropriate direction.",
+      "definitions": "Substituting n = 8 in equation (S) gives the products at pairs of shifts (1,7), (2,6), (3,5) and (4,4). The last product is expressed as a square.",
+      "dependencies": "The equation is Beluhov’s equation (S), Section 2, page 4, with the coefficient tuple of the unit sequence specified on page 5.",
+      "hypotheses": "Every coefficient is one and the equality is imposed together with the prespecified seed and the requirement that all sequence terms are nonzero.",
+      "nonvacuity": "Positive initial data and sums of positive products give positive new terms in both directions, so the required recurrence holds on the entire integer domain.",
+      "quantifiers": "The equality is required for every integer i. All shifted indices are defined because the sequence has domain ℤ.",
+      "scope_and_credit": "The equation specializes the full order-eight Somos recurrence to the four unit coefficients. The paper’s Gale–Robinson conditions specify three recurrence terms.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The backward step divides by the known rightmost term and the forward step divides by the known leftmost term. Positivity supplies both divisors at every step.",
+      "clause": "nonzero-orbit",
+      "conclusion": "Successive divisions uniquely recover all terms in both directions. Therefore every complex sequence meeting the Lean hypotheses is the embedded orbit constructed over the positive reals.",
+      "definitions": "The paper constructs a two-sided orbit of positive real terms. The same orbit lies in ℂ and satisfies the nonzero predicate appearing in the Lean encoding.",
+      "dependencies": "Section 2, page 5, states determination by the seed and coefficients for nonzero terms and gives positivity for the unit sequence.",
+      "hypotheses": "Fix the eight unit seed terms and the four unit coefficients. Global nonvanishing permits solving the recurrence for the next term at either end of any window.",
+      "nonvacuity": "Bidirectional induction constructs a sequence on all of ℤ, since each new term is a quotient of positive quantities. Hence the outer implication has an actual instance.",
+      "quantifiers": "The nonzero conjunct applies to every integer i. The outer implication in the target ranges over sequences satisfying that conjunct together with the given seed and recurrence.",
+      "scope_and_credit": "Existence, uniqueness and positivity justify the encoding of the fixed sequence. The question attributed to Beluhov concerns the diamond rank of that sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The parity map gives every even and every odd offset, including negative offsets. Independent embeddings allow arbitrary distinct offsets and include the case of a one-by-one diamond.",
+      "clause": "diamond-parities",
+      "conclusion": "Every nonempty diamond has a common parity for its two offset lists and each such pair of lists comes from rows and columns of the corresponding Dε. Transposing or reordering a finite matrix preserves nonvanishing of the determinant.",
+      "definitions": "Write a chosen row as i and a chosen column as j. The matrix entry s(i−j)s(i+j+ε) comes from M at (i−j,i+j+ε), with anti-diagonal offset 2i+ε and diagonal offset −2j−ε.",
+      "dependencies": "Section 1, page 2, gives the two ordinary matrices. Section 2, page 6, gives the offset-intersection rule and the distinctness and common-parity conditions.",
+      "hypotheses": "The source matrix is s × s on ℤ × ℤ. For a fixed ε, entries from all selected offset pairs are defined and the embeddings select distinct offsets within each list.",
+      "nonvacuity": "Both parity matrices have all integer rows and columns, so finite lists of any size can be selected. A particular determinant’s nonvanishing is the final conjectural obligation.",
+      "quantifiers": "For a given positive size the matrix uses two independently chosen injective lists of integer indices. The value of ε is one of the two inhabitants of Fin 2.",
+      "scope_and_credit": "The reviewed matrices encode Beluhov’s diamond minors for s × s. His order-nine half-diamond question has an additional modulo-four condition on one offset list.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first demanded size is k = 1, realized by s₀ squared = 1 with parity zero and both indices zero. Arbitrary k remain in the target.",
+      "clause": "infinite-diamond-rank",
+      "conclusion": "For every positive k at least one of the two parity matrices must have a nonzero k by k minor. The Lean goal is the affirmative answer to the unit part of the first question on page 23.",
+      "definitions": "Section 1 defines a finite diamond rank by the existence of a nonnegative r at which all (r+1)-minors vanish. Its negation is the positive infinite-rank proposition encoded here.",
+      "dependencies": "The quantifiers follow from the rank definition and parity identification in Section 1, page 2, together with the question in Section 10, page 23.",
+      "hypotheses": "The determinant is taken over ℂ for the unique order-eight unit orbit specified by the preceding clauses.",
+      "nonvacuity": "The positive two-sided orbit makes the sequence premise inhabited. A finite computation of nonzero minors establishes a rank lower bound, while the target requires witnesses at every positive size.",
+      "quantifiers": "The quantifier ∀ r : ℕ followed by existential witnesses at size r + 1 ranges over every positive size. The parity, row list and column list may depend on r.",
+      "scope_and_credit": "Nikolai Beluhov asks both the unit and master questions. His finite-field calculation reports a lower bound greater than 2500 for the unit sequence. The unit question is recorded as open in this version.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c0dcbb694ad427f35b1178db210dbf63d09dd7033976894c63dadb43f6ea40b2",
+  "repository": "lean4human/L4H-20261210-061519-F5DE-beluhov-2026-order-eight-unit-rank-infinite",
+  "reviewer_operation": "site-review-8Y82NXXyVnqcElKeutdFzVW6KrHG3r6gqmB-vrlRqLg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first question in the second paragraph of Section 10 explicitly pairs the unit and master sequences at order eight. This registration covers the entire unit part. Section 2 fixes the integer-indexed seed and all four coefficients, and its two-sided positive construction identifies the same unique sequence as the frozen nonzero predicate. Section 1 and the offset definition in Section 2 cover both parities, all distinct integer rows and columns and every positive minor size. The positive Lean statement expands the infinite-rank question. The finite-field calculation and the separate same-paper questions are accounted for in their own stated scopes.",
+  "source_digest": "d145f277cba9054fd7b20d56216fdb50ca5eb8681641db5aceace857f9ac6583",
+  "target_id": "proposition"
+}
