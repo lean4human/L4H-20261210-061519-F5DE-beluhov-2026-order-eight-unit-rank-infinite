@@ -24,6 +24,30 @@
           "value": "这个问题考察当所有递推系数和初值都取 $1$ 时，低阶 Somos 序列的有限菱形秩性质到了 8 阶是否仍成立。"
         }
       },
+      "review": {
+        "boundary_cases": "Both directions cross the seed window at indices −1 and 0 of the recurrence. The target includes size one and every larger size, with arbitrary signed offsets of either common parity.",
+        "correspondence": {
+          "conclusion": "Every positive size admits one parity and independently chosen distinct integer rows and columns whose complex determinant is nonzero.",
+          "correspondence": "Positive bidirectional recursion gives existence and uniqueness identifies the orbit under the Lean hypothesis. Then r + 1 ranges over all positive sizes, and the two offset parities encode all diamonds.",
+          "definitions": "Section 2 fixes the unit coefficients and seed. Sections 1 and 2 identify the diamond minors of s × s with ordinary minors of the two parity matrices.",
+          "hypotheses": "The seed has eight entries equal to one and the four unit coefficients are built into the recurrence at every integer. The Lean predicate includes nonvanishing at every index.",
+          "reviewer": "site-review-8Y82NXXyVnqcElKeutdFzVW6KrHG3r6gqmB-vrlRqLg",
+          "scope": "The statement concerns one concrete unit orbit. The same paragraph separately asks about the master orbit, order-nine half-diamond rank, and higher orders.",
+          "source_statement": "Section 10, page 23, second paragraph, first question asks about both order-eight unit and master Somos sequences. This registered target is the unit-sequence part."
+        },
+        "dependencies": "The source correspondence uses equation (S), the unit seed, the offset-intersection formula and the definition of diamond rank. Target.lean uses Mathlib complex numbers and matrix determinants.",
+        "domains": "The sequence and the row and column indices range over ℤ, the determinant is over ℂ, and the two parities are represented by Fin 2.",
+        "evidence": {
+          "audit_sha256": "86e499053980533ae5f2afcd797ab807a336f1145a20345ee3133476fc643d6f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c0dcbb694ad427f35b1178db210dbf63d09dd7033976894c63dadb43f6ea40b2"
+        },
+        "nonvacuity": "Positive numerators and positive divisors construct the orbit in both directions. The size-one minor at parity zero and row and column zero has value one.",
+        "preparer": "site-publication-c913a86649fd40c1839f843dd212c2f31d9efa67",
+        "reviewer": "site-review-8Y82NXXyVnqcElKeutdFzVW6KrHG3r6gqmB-vrlRqLg",
+        "source_sha256": "d145f277cba9054fd7b20d56216fdb50ca5eb8681641db5aceace857f9ac6583",
+        "target_digest": "75faebdb69996a0af4749125680fab45d2c5a07b6e41b276f5808525fef73287"
+      },
       "source": {
         "authors": [
           "Nikolai Beluhov"
@@ -34,7 +58,7 @@
         "revision": "c913a86649fd40c1839f843dd212c2f31d9efa67",
         "sha256": "d145f277cba9054fd7b20d56216fdb50ca5eb8681641db5aceace857f9ac6583"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "75faebdb69996a0af4749125680fab45d2c5a07b6e41b276f5808525fef73287"
     }
   }
